@@ -1,0 +1,1059 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html,
+body {
+  font-family: 'Inter', sans-serif;
+  background-color: #f8faff;
+  color: #0b1a33;
+  overflow-x: clip;
+  scroll-behavior: smooth;
+}
+
+.sticky-top {
+  position: sticky !important;
+  top: 0 !important;
+  z-index: 1040 !important;
+}
+
+/* navy + light blue palette */
+:root {
+  --navy: #0b1a33;
+  --navy-light: #1a2f4f;
+  --blue-light: #d4e3fd;
+  --blue-pale: #ebf3fe;
+  --blue-accent: #3b78d4;
+  --blue-soft: #6b9af0;
+}
+
+.bg-navy {
+  background-color: var(--navy) !important;
+}
+
+.text-navy {
+  color: var(--navy) !important;
+}
+
+.bg-blue-light {
+  background-color: var(--blue-light) !important;
+}
+
+.bg-blue-pale {
+  background-color: var(--blue-pale) !important;
+}
+
+.btn-outline-light-blue {
+  border: 2px solid var(--blue-light);
+  color: var(--blue-light);
+  background: transparent;
+  transition: 0.3s;
+}
+
+.btn-outline-light-blue:hover {
+  background: var(--blue-light);
+  color: var(--navy);
+}
+
+.btn-navy {
+  background-color: var(--navy);
+  color: white;
+  border: none;
+  transition: 0.3s;
+}
+
+.btn-navy:hover {
+  background-color: var(--navy-light);
+  color: white;
+}
+
+.btn-light-blue {
+  background-color: var(--blue-light);
+  color: var(--navy);
+  border: none;
+  transition: 0.3s;
+}
+
+.btn-light-blue:hover {
+  background-color: var(--blue-soft);
+  color: white;
+}
+
+/* header / navbar */
+.main-header {
+  border-bottom: 1px solid #e5e7eb;
+  background-color: #ffffff;
+  position: relative;
+  z-index: 1040;
+}
+
+.brand-logo {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.85rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--navy);
+  text-transform: uppercase;
+  display: inline-flex;
+  align-items: center;
+  line-height: 1;
+}
+
+.brand-logo .brand-text {
+  color: var(--navy);
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+}
+
+.brand-logo .brand-blue {
+  font-weight: 700;
+  color: #1e40af !important;
+}
+
+.watch-o-letter {
+  display: inline-block;
+  vertical-align: -0.15em !important;
+  margin: 0 2px 0 1px !important;
+  height: 1.08em !important;
+  width: auto !important;
+  flex-shrink: 0;
+  overflow: visible;
+  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.brand-logo:hover .watch-o-letter {
+  transform: scale(1.08);
+}
+
+.search-input-group {
+  border: 1.5px solid var(--navy);
+  border-radius: 4px;
+  overflow: hidden;
+  background: #ffffff;
+}
+
+.search-input-group input {
+  border: none;
+  box-shadow: none !important;
+  font-size: 0.88rem;
+  padding: 0.55rem 1rem;
+}
+
+.search-input-group .btn-search {
+  background: transparent;
+  border: none;
+  color: var(--navy);
+  padding: 0 1.1rem;
+}
+
+/* LUXURY NAVBAR */
+.navbar-nav-luxury .nav-link {
+  font-family: 'Outfit', 'Plus Jakarta Sans', sans-serif;
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--navy) !important;
+  padding: 0.85rem 1.1rem !important;
+  position: relative;
+  margin: 0;
+}
+
+.navbar-nav-luxury .nav-link::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 0;
+  height: 2px;
+  background-color: var(--navy);
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.navbar-nav-luxury .nav-link:hover::after,
+.navbar-nav-luxury .nav-link.active::after {
+  width: 60%;
+}
+
+.navbar-nav-luxury .nav-link:hover {
+  color: #1e40af !important;
+  text-shadow: none !important;
+}
+
+.nav-icon-badge {
+  position: absolute;
+  top: -5px;
+  right: -8px;
+  background-color: var(--navy);
+  color: #ffffff;
+  font-size: 0.65rem;
+  font-weight: 700;
+  border-radius: 50%;
+  width: 18px;
+  height: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.no-caret::after {
+  display: none !important;
+}
+
+.dropdown {
+  position: relative !important;
+}
+
+.dropdown-menu {
+  z-index: 1050 !important;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12) !important;
+  position: absolute !important;
+  top: 100% !important;
+  right: 0 !important;
+  left: auto !important;
+  margin-top: 0.35rem !important;
+  min-width: 160px;
+}
+
+.dropdown-menu.show {
+  display: block !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+}
+
+.hero {
+  padding: 5rem 0 4rem;
+  background: linear-gradient(145deg, #0b1a33 0%, #142c4b 100%);
+  border-bottom: 4px solid var(--blue-light);
+}
+
+.hero h1 {
+  font-weight: 700;
+  font-size: 3.8rem;
+  line-height: 1.1;
+  letter-spacing: -0.5px;
+}
+
+.hero .highlight {
+  color: var(--blue-light);
+  border-bottom: 3px solid var(--blue-light);
+  display: inline-block;
+  padding-bottom: 5px;
+}
+
+.hero .sub-text {
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 1.2rem;
+}
+
+.hero-img-wrapper {
+  background: rgba(212, 227, 253, 0.08);
+  border-radius: 50% 30% 40% 20% / 30% 40% 20% 50%;
+  padding: 20px;
+  backdrop-filter: blur(2px);
+  border: 1px solid rgba(212, 227, 253, 0.25);
+  max-width: 380px;
+  margin: 0 auto;
+}
+
+.hero-img-wrapper img {
+  width: 100%;
+  filter: drop-shadow(0 20px 20px rgba(0, 0, 0, 0.4));
+}
+
+/* section titles */
+.section-title {
+  font-weight: 700;
+  color: var(--navy);
+  position: relative;
+  display: inline-block;
+}
+
+.section-title:after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -8px;
+  width: 60px;
+  height: 4px;
+  background: var(--blue-soft);
+  border-radius: 4px;
+}
+
+.section-title-center:after {
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+/* watch cards */
+.watch-card {
+  background: white;
+  border-radius: 24px;
+  padding: 1.8rem 1rem 1.5rem;
+  transition: all 0.25s ease;
+  border: 1px solid rgba(11, 26, 51, 0.04);
+  box-shadow: 0 10px 25px -8px rgba(11, 26, 51, 0.08);
+  height: 100%;
+}
+
+.watch-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 25px 35px -12px rgba(11, 26, 51, 0.18);
+  border-color: var(--blue-light);
+}
+
+.watch-card .icon-circle {
+  background: var(--blue-pale);
+  width: 70px;
+  height: 70px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 1.2rem;
+  color: var(--navy);
+  font-size: 2rem;
+  transition: 0.2s;
+}
+
+.watch-card:hover .icon-circle {
+  background: var(--blue-light);
+  color: var(--navy);
+}
+
+.watch-card h5 {
+  font-weight: 700;
+  color: var(--navy);
+}
+
+.watch-card .price {
+  font-weight: 600;
+  color: var(--blue-accent);
+  font-size: 1.3rem;
+}
+
+.watch-card .old-price {
+  text-decoration: line-through;
+  color: #8e9db1;
+  font-size: 0.95rem;
+  margin-left: 8px;
+}
+
+.badge-blue-light {
+  background: var(--blue-light);
+  color: var(--navy);
+  font-weight: 500;
+  padding: 0.4rem 1rem;
+  border-radius: 30px;
+  font-size: 0.7rem;
+  letter-spacing: 0.5px;
+}
+
+.feature-box {
+  background: white;
+  border-radius: 20px;
+  padding: 2rem 1.5rem;
+  transition: 0.2s;
+  border: 1px solid rgba(11, 26, 51, 0.05);
+  height: 100%;
+  box-shadow: 0 4px 12px rgba(11, 26, 51, 0.04);
+}
+
+.feature-box i {
+  font-size: 2.2rem;
+  color: var(--blue-accent);
+  background: var(--blue-pale);
+  padding: 12px;
+  border-radius: 16px;
+}
+
+.testimonial {
+  background: white;
+  border-radius: 30px;
+  padding: 2rem 2rem 1.8rem;
+  border-left: 6px solid var(--blue-light);
+  box-shadow: 0 8px 20px rgba(11, 26, 51, 0.04);
+}
+
+.footer {
+  background: var(--navy);
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.footer a {
+  color: var(--blue-light);
+  text-decoration: none;
+}
+
+.footer a:hover {
+  color: white;
+  text-decoration: underline;
+}
+
+.social-icons a {
+  display: inline-block;
+  background: rgba(212, 227, 253, 0.12);
+  color: var(--blue-light);
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  line-height: 40px;
+  text-align: center;
+  margin-right: 10px;
+  transition: 0.2s;
+  font-size: 1.2rem;
+}
+
+.social-icons a:hover {
+  background: var(--blue-light);
+  color: var(--navy);
+}
+
+@media (max-width: 768px) {
+  .hero h1 {
+    font-size: 2.6rem;
+  }
+
+  .hero-img-wrapper {
+    max-width: 280px;
+  }
+}
+
+/* Footer Specific Styles (Pooja Design) */
+.main-footer {
+  background-color: #ffffff;
+  border-top: 1px solid #e5e7eb;
+  padding: 4rem 0 2rem 0;
+  text-align: left !important;
+}
+
+.footer-heading {
+  font-family: 'Outfit', sans-serif;
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--navy);
+  margin-bottom: 1.25rem;
+}
+
+.footer-links {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.footer-links li {
+  margin-bottom: 0.6rem;
+}
+
+.footer-links a {
+  color: #6c757d;
+  font-size: 0.88rem;
+  transition: all 0.25s ease;
+  text-decoration: none;
+}
+
+.footer-links a:hover {
+  color: var(--navy);
+}
+
+.main-footer .social-icon {
+  color: var(--navy);
+  font-size: 1.3rem;
+  transition: all 0.3s;
+  display: inline-block;
+  text-decoration: none;
+}
+
+.main-footer .social-icon:hover {
+  color: #1e40af;
+  transform: translateY(-4px);
+}
+
+/* ---------- HERO BANNER (Pooja Photo Design) ---------- */
+.hero-banner {
+  background: linear-gradient(180deg, #f8f9fa 0%, #ffffff 100%);
+  padding: 4.5rem 0 3.5rem 0;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.hero-subtitle {
+  font-family: 'Outfit', sans-serif;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  color: #1e40af;
+  font-weight: 600;
+  text-align: left;
+}
+
+.text-blue {
+  color: #1e40af !important;
+}
+
+.hero-title {
+  font-family: 'Playfair Display', serif !important;
+  font-size: 3.6rem;
+  font-weight: 700;
+  color: #0b1a33;
+  line-height: 1.15;
+  margin-bottom: 1.5rem;
+}
+
+.hero-title span {
+  color: #1e40af;
+}
+
+.btn-luxury-dark {
+  background-color: #0b1a33;
+  color: #ffffff;
+  font-family: 'Outfit', sans-serif;
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  padding: 0.75rem 1.75rem;
+  border-radius: 4px;
+  border: 1px solid #0b1a33;
+  transition: all 0.25s ease;
+  text-decoration: none;
+  display: inline-block;
+}
+
+.btn-luxury-dark:hover {
+  background-color: #1e40af;
+  border-color: #1e40af;
+  color: #ffffff;
+}
+
+.btn-luxury-outline {
+  background-color: transparent;
+  color: #0b1a33;
+  font-family: 'Outfit', sans-serif;
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  padding: 0.75rem 1.75rem;
+  border-radius: 4px;
+  border: 1.5px solid #0b1a33;
+  transition: all 0.25s ease;
+  text-decoration: none;
+  display: inline-block;
+}
+
+.btn-luxury-outline:hover {
+  background-color: #0b1a33;
+  color: #ffffff;
+}
+
+/* ---------- HOME PAGE SECTIONS (Pooja Design) ---------- */
+.product-card {
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  overflow: hidden;
+  transition: all 0.25s ease;
+  position: relative;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.product-card:hover {
+  border-color: #0b1a33;
+  box-shadow: 0 12px 30px rgba(11, 26, 51, 0.08);
+  transform: translateY(-4px);
+}
+
+.product-card .img-wrapper {
+  position: relative;
+  background: #fbfbfb;
+  width: 100%;
+  height: 250px;
+  padding: 0.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.product-card .img-wrapper img {
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  transition: transform 0.25s ease;
+}
+
+.product-card:hover .img-wrapper img {
+  transform: scale(1.05);
+}
+
+.product-card .badge-discount {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  background: #000000;
+  color: #ffffff;
+  font-size: 0.68rem;
+  font-weight: 700;
+  padding: 0.2rem 0.55rem;
+  border-radius: 2px;
+  letter-spacing: 0.05em;
+  z-index: 2;
+}
+
+.product-card .card-body {
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+}
+
+.product-brand {
+  font-family: 'Outfit', sans-serif;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: #6c757d;
+  margin-bottom: 0.25rem;
+}
+
+.product-name {
+  font-family: 'Plus Jakarta Sans', 'Outfit', sans-serif;
+  font-size: 1.15rem;
+  font-weight: 700;
+  line-height: 1.3;
+  margin-bottom: 0.65rem;
+  color: #0b1a33;
+  text-transform: capitalize;
+}
+
+.product-name a {
+  color: #0b1a33 !important;
+  transition: color 0.2s ease;
+}
+
+.product-name a:hover {
+  color: #1e40af !important;
+}
+
+.product-price-wrapper {
+  margin-top: auto;
+  display: flex;
+  align-items: baseline;
+  gap: 0.6rem;
+}
+
+.price-current {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: #0b1a33;
+}
+
+.price-old {
+  font-size: 0.88rem;
+  color: #6c757d;
+  text-decoration: line-through;
+}
+
+.btn-add-cart {
+  background-color: #ffffff;
+  color: #0b1a33;
+  border: 1.5px solid #0b1a33 !important;
+  font-family: 'Outfit', sans-serif;
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  padding: 0.55rem 1rem;
+  border-radius: 4px;
+  transition: all 0.25s ease;
+  width: 100%;
+  margin-top: 0.85rem;
+  text-decoration: none;
+  display: inline-block;
+}
+
+.btn-add-cart:hover {
+  background-color: #0b1a33;
+  color: #ffffff;
+  border-color: #0b1a33 !important;
+}
+
+/* FEATURE TRUST BOXES */
+.feature-trust-box {
+  text-align: center;
+  padding: 1.5rem 0.5rem;
+  transition: 0.3s;
+}
+
+.feature-trust-icon {
+  font-size: 2rem;
+  color: #1e40af;
+  margin-bottom: 0.65rem;
+}
+
+.feature-trust-box h6 {
+  font-family: 'Playfair Display', serif !important;
+  font-size: 0.95rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  color: #0b1a33;
+  margin-bottom: 0;
+  text-transform: uppercase;
+}
+
+/* CATEGORY CAROUSEL NAV BUTTONS */
+.cat-nav-btn {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px solid #e2e8f0;
+  background: #ffffff;
+  color: #0b1a33;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+  outline: none;
+}
+
+.cat-nav-btn:hover {
+  background: #0b1a33;
+  color: #ffffff;
+  border-color: #0b1a33;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(11, 26, 51, 0.15);
+}
+
+/* SHOP PAGE STYLES (Pooja Design in Navy Theme) */
+.shop-header-banner {
+  background: linear-gradient(180deg, #f8faff 0%, #ffffff 100%);
+  padding: 3.5rem 0 2.5rem 0;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.shop-filter-sidebar {
+  border: 1px solid #e5e7eb;
+  background: #ffffff;
+  border-radius: 12px;
+}
+
+.shop-filter-sidebar .font-heading {
+  font-family: 'Playfair Display', serif !important;
+}
+
+.form-check-input:checked {
+  background-color: #0b1a33 !important;
+  border-color: #0b1a33 !important;
+}
+
+.form-check-input:focus {
+  border-color: #0b1a33 !important;
+  box-shadow: 0 0 0 0.2rem rgba(11, 26, 51, 0.15) !important;
+}
+
+/* ABOUT PAGE STYLES (Pooja Design in Navy Theme) */
+.about-header-banner {
+  background: linear-gradient(180deg, #f8faff 0%, #ffffff 100%);
+  padding: 3.5rem 0 2.5rem 0;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.font-heading {
+  font-family: 'Playfair Display', serif !important;
+}
+
+.tracking-wider {
+  letter-spacing: 0.08em;
+}
+
+.text-gold {
+  color: #1e40af !important;
+}
+
+.about-stat-card {
+  background-color: #f8faff;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  padding: 1.25rem 1rem;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.about-stat-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 4px 15px rgba(11, 26, 51, 0.08);
+}
+
+.about-pillar-card {
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  padding: 2rem 1.5rem;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.about-pillar-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 24px rgba(11, 26, 51, 0.08);
+}
+
+.quotes-carousel-section {
+  position: relative;
+}
+
+.about-quote-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+}
+
+/* CONTACT PAGE STYLES (Pooja Design in Navy Theme) */
+.contact-header-banner {
+  background: linear-gradient(180deg, #f8faff 0%, #ffffff 100%);
+  padding: 3.5rem 0 2.5rem 0;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.faq-accordion .accordion-button {
+  font-family: 'Inter', sans-serif !important;
+  font-size: 0.95rem;
+}
+
+.faq-accordion .accordion-button:not(.collapsed) {
+  background-color: #f8faff;
+  color: #0b1a33;
+  box-shadow: none;
+}
+
+.faq-accordion .accordion-button:focus {
+  border-color: #0b1a33;
+  box-shadow: none;
+}
+
+/* CART PAGE STYLES (Pooja Design in Navy Theme) */
+.cart-header-banner {
+  background: linear-gradient(180deg, #f8faff 0%, #ffffff 100%);
+  padding: 3.5rem 0 2.5rem 0;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.table-luxury thead th {
+  background-color: #f8faff !important;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: #0b1a33;
+  border-bottom: 1px solid #eaeaea;
+}
+
+.table-luxury tbody td {
+  border-bottom: 1px solid #f1f5f9;
+}
+
+.cart-qty-pill {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  background: #f8fafc;
+  overflow: hidden;
+  height: 36px;
+}
+
+.cart-qty-btn {
+  width: 32px;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #0b1a33;
+  text-decoration: none;
+  transition: background 0.2s ease;
+  border: none;
+  background: transparent;
+}
+
+.cart-qty-btn:hover:not(:disabled) {
+  background: #e2e8f0;
+  color: #0b1a33;
+}
+
+.cart-qty-val {
+  min-width: 38px;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  color: #0b1a33;
+  font-size: 0.9rem;
+}
+
+/* CHECKOUT PAGE STYLES (Pooja Design in Navy Theme) */
+.checkout-header-banner {
+  background: linear-gradient(180deg, #f8faff 0%, #ffffff 100%);
+  padding: 3.5rem 0 2.5rem 0;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.payment-option-card {
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  padding: 1rem 1.25rem;
+  background: #ffffff;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  cursor: pointer;
+}
+
+.payment-option-card.active, .payment-option-card:hover {
+  border-color: #0b1a33;
+  box-shadow: 0 4px 12px rgba(11, 26, 51, 0.08);
+}
+
+/* CATEGORY PAGE STYLES (Shop Page Theme) */
+body section.bg-blue-pale {
+  background-color: #f8faff !important;
+  padding-top: 0 !important;
+  padding-bottom: 5rem !important;
+}
+
+body section.bg-blue-pale > .container > .row.text-center.mb-5 {
+  background: linear-gradient(180deg, #f8faff 0%, #ffffff 100%);
+  padding: 3.5rem 1rem 2.5rem 1rem !important;
+  border-bottom: 1px solid #e5e7eb !important;
+  margin-bottom: 3rem !important;
+  width: 100vw !important;
+  position: relative !important;
+  left: 50% !important;
+  right: 50% !important;
+  margin-left: -50vw !important;
+  margin-right: -50vw !important;
+}
+
+body section.bg-blue-pale .section-title {
+  font-family: 'Playfair Display', serif !important;
+  font-size: 2rem !important;
+  font-weight: 700 !important;
+  color: #0b1a33 !important;
+  margin-bottom: 0.25rem !important;
+}
+
+body section.bg-blue-pale .section-title::after {
+  display: none !important;
+}
+
+body section.bg-blue-pale .text-secondary {
+  font-family: 'Inter', sans-serif !important;
+  color: #6c757d !important;
+  font-size: 0.875rem !important;
+  margin-top: 0.25rem !important;
+}
+
+/* Category Card - Styled to match Shop Page Product Card */
+body .cat-card-item {
+  background: #ffffff !important;
+  border: 1px solid #e5e7eb !important;
+  border-radius: 8px !important;
+  box-shadow: none !important;
+  transition: all 0.25s ease !important;
+  position: relative !important;
+  overflow: hidden !important;
+  height: 100% !important;
+}
+
+body .cat-card-item:hover {
+  border-color: #0b1a33 !important;
+  box-shadow: 0 12px 30px rgba(11, 26, 51, 0.08) !important;
+  transform: translateY(-4px) !important;
+}
+
+/* Image wrapper matching shop page */
+body .cat-card-item > div:first-child {
+  height: 250px !important;
+  background: #fbfbfb !important;
+  padding: 0.75rem !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  overflow: hidden !important;
+}
+
+body .cat-card-item img {
+  max-width: 100% !important;
+  max-height: 100% !important;
+  width: auto !important;
+  height: auto !important;
+  object-fit: contain !important;
+  transition: transform 0.25s ease !important;
+}
+
+body .cat-card-item:hover img {
+  transform: scale(1.05) !important;
+}
+
+/* Card body matching shop page */
+body .cat-card-item .card-body {
+  padding: 1.25rem !important;
+  border-top: 1px solid #f1f5f9 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: space-between !important;
+  text-align: left !important;
+}
+
+body .cat-card-item .card-title {
+  font-family: 'Plus Jakarta Sans', 'Outfit', sans-serif !important;
+  font-size: 1.15rem !important;
+  font-weight: 700 !important;
+  color: #0b1a33 !important;
+  margin-bottom: 0.65rem !important;
+  text-transform: capitalize !important;
+}
+
+/* Category Explore Button - Styled matching Shop page button */
+body .cat-card-item .btn-navy,
+body .cat-card-item .btn {
+  background-color: #ffffff !important;
+  color: #0b1a33 !important;
+  border: 1.5px solid #0b1a33 !important;
+  font-family: 'Outfit', sans-serif !important;
+  font-size: 0.78rem !important;
+  font-weight: 700 !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.06em !important;
+  padding: 0.55rem 1rem !important;
+  border-radius: 4px !important;
+  transition: all 0.25s ease !important;
+  width: 100% !important;
+  margin-top: 0.85rem !important;
+  text-decoration: none !important;
+  display: inline-block !important;
+}
+
+body .cat-card-item:hover .btn-navy,
+body .cat-card-item:hover .btn,
+body .cat-card-item .btn-navy:hover,
+body .cat-card-item .btn:hover {
+  background-color: #0b1a33 !important;
+  color: #ffffff !important;
+  border-color: #0b1a33 !important;
+}
+
+
+
+
