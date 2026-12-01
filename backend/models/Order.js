@@ -26,6 +26,15 @@ const orderSchema = mongoose.Schema(
           type: Number,
           required: true,
         },
+
+        product_name: {
+          type: String,
+          default: ""
+        },
+        product_pic: {
+          type: String,
+          default: ""
+        },
       },
     ],
 

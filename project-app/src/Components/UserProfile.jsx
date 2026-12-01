@@ -43,6 +43,7 @@ export default function UserProfile() {
       setMobileno(userData.mobileno || userData.phone || "");
       setAddress(userData.address || "");
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [currentUserId, navigate]);
 
   const handleUpdateProfile = async (e) => {

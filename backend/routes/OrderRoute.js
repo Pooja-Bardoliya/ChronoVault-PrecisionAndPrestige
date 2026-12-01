@@ -45,6 +45,27 @@ router.get("/", async (req, res) => {
 });
 
 // ========================================
+// GET ORDERS OF PARTICULAR USER
+// GET /api/order/user/:userId
+// ========================================
+router.get("/user/:userId", async (req, res) => {
+  try {
+    const orders = await Order.find({
+      user: req.params.userId,
+    })
+      .populate("user")
+      .populate("products.product");
+
+    res.json(orders);
+  } catch (error) {
+    res.status(500).json({
+      message: "Error fetching user orders",
+      error: error.message,
+    });
+  }
+});
+
+// ========================================
 // GET SINGLE ORDER
 // GET /api/order/:id
 // ========================================
@@ -69,26 +90,7 @@ router.get("/:id", async (req, res) => {
   }
 });
 
-// ========================================
-// GET ORDERS OF PARTICULAR USER
-// GET /api/order/user/:userId
-// ========================================
-router.get("/user/:userId", async (req, res) => {
-  try {
-    const orders = await Order.find({
-      user: req.params.userId,
-    })
-      .populate("user")
-      .populate("products.product");
 
-    res.json(orders);
-  } catch (error) {
-    res.status(500).json({
-      message: "Error fetching user orders",
-      error: error.message,
-    });
-  }
-});
 
 // ========================================
 // UPDATE ORDER STATUS

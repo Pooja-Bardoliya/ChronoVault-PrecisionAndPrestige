@@ -1,6 +1,6 @@
 import axios from 'axios';
 import React, { useEffect, useState } from 'react';
-import { useParams } from 'react-router-dom';
+import { useParams, useNavigate } from 'react-router-dom';
 import Footer from './Footer';
 import Header from './Header';
 import './User.css';
@@ -8,9 +8,9 @@ import { toast } from 'react-toastify';
 
 export default function ProductDetail() {
     const { id } = useParams();
+    const navigate = useNavigate();
 
     const [addingId, setAddingId] = useState(null);
-    const [toastMsg, setToastMsg] = useState("");
     const [activeTab, setActiveTab] = useState('overview');
 
     const getUserId = () => {
@@ -44,11 +44,10 @@ export default function ProductDetail() {
                 quantity: qty,
             });
 
-            if (response.data.success) {
+            if (response.status === 200 || response.status === 201 || response.data) {
                 window.dispatchEvent(new Event("cartUpdated"));
-                setToastMsg(`Added "${item.product_name || item.name}" to cart!`);
-                setTimeout(() => setToastMsg(""), 3000);
-                toast.success("Added to cart!");
+                toast.success(`"${item.product_name || item.name}" added to cart!`, { autoClose: 1500 });
+                setTimeout(() => navigate('/cart'), 1500);
             } else {
                 alert(response.data.message || "Could not add item to cart.");
             }
@@ -80,6 +79,7 @@ export default function ProductDetail() {
     });
 
     const [qty, setQty] = useState(1);
+    const [categories, setCategories] = useState([]);
 
     const getProduct = async () => {
         try {
@@ -90,10 +90,21 @@ export default function ProductDetail() {
         }
     };
 
+    const getCategories = async () => {
+        try {
+            const res = await axios.get('http://localhost:5000/api/category');
+            setCategories(Array.isArray(res.data) ? res.data : []);
+        } catch (error) {
+            console.error('Error fetching categories:', error);
+        }
+    };
+
     useEffect(() => {
         getProduct();
+        getCategories();
         getUserId();
-    }, []);
+        // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, [id]);
 
     // Calculate discounted price
     const origPrice = Number(product.price || product.product_price) || 0;
@@ -107,7 +118,10 @@ export default function ProductDetail() {
     const getCatName = (cat) => {
         if (!cat) return 'Timepiece';
         if (typeof cat === 'object') return cat.category_name || cat.name || 'Timepiece';
-        return String(cat);
+        const catStr = String(cat);
+        const found = categories.find((c) => String(c._id) === catStr);
+        if (found) return found.category_name || found.name || 'Timepiece';
+        return /^[a-f\d]{24}$/i.test(catStr) ? 'Timepiece' : catStr;
     };
 
     return (

@@ -1,11 +1,14 @@
 import React, { useEffect, useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import Footer from './Footer';
 import Header from './Header';
 import axios from 'axios';
+import { toast } from 'react-toastify';
 
 export default function Home() {
     const [category, setCategory] = useState([]);
     const [product, setProduct] = useState([]);
+    const navigate = useNavigate();
 
     const getCategory = async () => {
         try {
@@ -65,7 +68,8 @@ export default function Home() {
 
             if (response.status === 200 || response.status === 201 || data) {
                 window.dispatchEvent(new Event("cartUpdated"));
-                window.location.href = "/cart";
+                toast.success("Item added to cart successfully!", { autoClose: 1500 });
+                setTimeout(() => navigate('/cart'), 1500);
             } else {
                 alert(data?.message || "Could not add item to cart.");
             }
@@ -104,7 +108,7 @@ export default function Home() {
                         </div>
                         <div className="col-lg-6 text-center">
                             <img
-                                src="/img/home1.png"
+                                src="/img/home_hero_luxury_light.jpg"
                                 alt="ChronoVault Luxury Watch"
                                 className="img-fluid rounded-4 shadow-lg"
                                 style={{ maxHeight: "420px", width: "100%", objectFit: "cover" }}

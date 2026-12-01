@@ -1,11 +1,14 @@
 import axios from 'axios';
 import React, { useEffect, useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import Footer from './Footer';
 import Header from './Header';
+import { toast } from 'react-toastify';
 
 export default function Product() {
     const [product, setProduct] = useState([]);
     const [sortBy, setSortBy] = useState('best_selling');
+    const navigate = useNavigate();
 
     const getProduct = async () => {
         try {
@@ -54,7 +57,8 @@ export default function Product() {
 
             if (response.status === 200 || response.status === 201 || data) {
                 window.dispatchEvent(new Event("cartUpdated"));
-                window.location.href = "/cart";
+                toast.success("Item added to cart successfully!", { autoClose: 1500 });
+                setTimeout(() => navigate('/cart'), 1500);
             } else {
                 alert(data?.message || "Could not add item to cart.");
             }

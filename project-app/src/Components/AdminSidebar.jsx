@@ -200,7 +200,7 @@ export default function AdminSidebar() {
           {/* STOREFRONT & SYSTEM */}
           <div className="sidebar-category-title text-start mt-3">SYSTEM</div>
 
-          <a href="/home" target="_blank" rel="noopener noreferrer" className="nav-link-custom">
+          <a href="/home" rel="noopener noreferrer" className="nav-link-custom">
             <i className="bi bi-shop text-blue"></i>
             <span>View Storefront</span>
           </a>

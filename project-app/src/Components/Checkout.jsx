@@ -101,6 +101,8 @@ export default function Checkout() {
           product: item.product._id || item.product.id || item.product,
           quantity: item.quantity,
           price: price,
+          product_name: item.product?.product_name || item.product?.name || "",
+          product_pic: item.product?.pic || item.product?.product_pic || "",
         };
       });
 

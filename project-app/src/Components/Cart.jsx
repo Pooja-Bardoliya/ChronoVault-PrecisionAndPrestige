@@ -1,3 +1,4 @@
+/* eslint-disable react-hooks/exhaustive-deps */
 import React, { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import Header from "./Header";
@@ -54,6 +55,7 @@ export default function Cart() {
 
   useEffect(() => {
     fetchCartItems();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [currentUserId]);
 
   // 3. Update Quantity (+ / -)
@@ -94,7 +96,7 @@ export default function Cart() {
       const res = await axios.delete(
         `http://localhost:5000/api/cart/remove/${cartId}`,
       );
-      if (res.data.success) {
+      if (res.status === 200 || res.data) {
         setCartItems((prev) => prev.filter((item) => item._id !== cartId));
         window.dispatchEvent(new Event("cartUpdated"));
       }

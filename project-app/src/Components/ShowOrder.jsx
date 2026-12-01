@@ -419,8 +419,9 @@ export default function ShowOrder() {
                           {order.products && order.products.length > 0 ? (
                             order.products.map((item, i) => {
                               const product = item.product || {};
-                              const imgUrl = product.pic || product.product_pic || item.pic || item.product_pic;
-                              const prodName = product.product_name || item.product_name || "Watch Model";
+                              // product.pic = actual DB field; product_pic/product_name = fallbacks saved at order time
+                              const imgUrl = product.pic || product.product_pic || item.product_pic || item.pic;
+                              const prodName = product.product_name || item.product_name || "Unknown Product";
                               const qty = item.quantity || 1;
                               const price = item.price || product.price || 0;
 
@@ -435,7 +436,11 @@ export default function ShowOrder() {
                                         e.target.style.display = "none";
                                       }}
                                     />
-                                  ) : null}
+                                  ) : (
+                                    <div className="so-prod-thumb d-flex align-items-center justify-content-center" style={{background:"#f1f5f9"}}>
+                                      <i className="bi bi-watch text-muted" style={{fontSize:"1.1rem"}}></i>
+                                    </div>
+                                  )}
                                   <div>
                                     <div className="fw-semibold text-dark" style={{ fontSize: "0.86rem", lineHeight: "1.25" }}>
                                       {prodName}

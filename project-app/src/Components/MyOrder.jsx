@@ -65,6 +65,7 @@ export default function MyOrder() {
     }
 
     fetchOrders();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [currentUserId, navigate]);
 
   // Status badge styling matching Pooja's palette

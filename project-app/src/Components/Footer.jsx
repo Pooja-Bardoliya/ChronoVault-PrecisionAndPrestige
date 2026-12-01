@@ -19,10 +19,10 @@ export default function Footer() {
                             Curators of fine luxury timepieces, mechanical watchmaking, and precision chronographs. Engineered for timeless distinction and crafted to perfection.
                         </p>
                         <div className="d-flex gap-3 mt-3">
-                            <a href="#" className="social-icon" aria-label="Instagram"><i className="bi bi-instagram"></i></a>
-                            <a href="#" className="social-icon" aria-label="Facebook"><i className="bi bi-facebook"></i></a>
-                            <a href="#" className="social-icon" aria-label="Twitter"><i className="bi bi-twitter-x"></i></a>
-                            <a href="#" className="social-icon" aria-label="YouTube"><i className="bi bi-youtube"></i></a>
+                            <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" className="social-icon" aria-label="Instagram"><i className="bi bi-instagram"></i></a>
+                            <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" className="social-icon" aria-label="Facebook"><i className="bi bi-facebook"></i></a>
+                            <a href="https://twitter.com" target="_blank" rel="noopener noreferrer" className="social-icon" aria-label="Twitter"><i className="bi bi-twitter-x"></i></a>
+                            <a href="https://youtube.com" target="_blank" rel="noopener noreferrer" className="social-icon" aria-label="YouTube"><i className="bi bi-youtube"></i></a>
                         </div>
                     </div>
 

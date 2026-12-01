@@ -157,7 +157,7 @@ export default function ConfirmOrder() {
             <p className="text-muted font-nav mx-auto mb-4" style={{ maxWidth: '500px' }}>
               We couldn't retrieve the details for this order. Please check your order history.
             </p>
-            <Link to="/myorders" className="btn btn-navy px-4 py-2 font-nav text-uppercase tracking-wider fw-bold small shadow-sm text-decoration-none d-inline-block text-white">
+            <Link to="/my_orders" className="btn btn-navy px-4 py-2 font-nav text-uppercase tracking-wider fw-bold small shadow-sm text-decoration-none d-inline-block text-white">
               <i className="bi bi-bag-check me-2"></i> View My Orders
             </Link>
           </div>

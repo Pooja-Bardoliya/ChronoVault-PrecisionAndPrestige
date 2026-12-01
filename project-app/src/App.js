@@ -55,18 +55,13 @@ function App() {
           <Route path='contact' element={<Contact />} />
           <Route path='adminprofile' element={<AdminProfile />} />
           <Route path='profile' element={<UserProfile />} />
-          <Route path='userprofile' element={<UserProfile />} />
           <Route path='productdetail/:id' element={<ProductDetail />} />
           <Route path='cart' element={<Cart />} />
           <Route path='showorder' element={<ShowOrder />} />
-          <Route path='myorders' element={<MyOrder />} />
           <Route path='my_orders' element={<MyOrder />} />
           <Route path='checkout' element={<Checkout />} />
           <Route path='confirm_order' element={<ConfirmOrder />} />
           <Route path='confirm_order/:id' element={<ConfirmOrder />} />
-          <Route path='confirmorder' element={<ConfirmOrder />} />
-          <Route path='order_confirm' element={<ConfirmOrder />} />
-          <Route path='orderconfirm' element={<ConfirmOrder />} />
 
         </Routes>
       </BrowserRouter>

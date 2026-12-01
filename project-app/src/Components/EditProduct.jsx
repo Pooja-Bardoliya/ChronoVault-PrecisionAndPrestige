@@ -48,6 +48,7 @@ export default function EditProduct() {
     useEffect(() => {
         getCat();
         getProduct();
+        // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [id]);
 
     const handleChange = (e) => {
