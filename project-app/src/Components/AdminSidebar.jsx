@@ -1,8 +1,10 @@
 import React, { useState, useEffect } from "react";
+import { Link, useLocation } from "react-router-dom";
 import "./Admin.css";
 
 export default function AdminSidebar() {
-  const path = typeof window !== "undefined" ? window.location.pathname.toLowerCase() : "";
+  const location = useLocation();
+  const path = location.pathname.toLowerCase();
 
   const [isCollapsed, setIsCollapsed] = useState(() => {
     return localStorage.getItem("chronovault_sidebar_collapsed") === "true";
@@ -48,7 +50,7 @@ export default function AdminSidebar() {
       <aside className="sidebar admin-sidebar" id="sidebar">
         {/* Brand Logo Header */}
         <div className="sidebar-brand text-center d-flex align-items-center justify-content-between px-3">
-          <a href="/dashboard" className="brand-logo text-decoration-none" style={{ whiteSpace: "nowrap", fontSize: "1.55rem" }}>
+          <Link to="/dashboard" className="brand-logo text-decoration-none" style={{ whiteSpace: "nowrap", fontSize: "1.55rem" }}>
             <span className="brand-full">
               CHR
               <img
@@ -75,7 +77,7 @@ export default function AdminSidebar() {
                 }}
               />
             </span>
-          </a>
+          </Link>
           <button
             type="button"
             onClick={toggleSidebar}
@@ -97,13 +99,13 @@ export default function AdminSidebar() {
           <div className="sidebar-category-title text-start">GENERAL</div>
 
           {/* Dashboard */}
-          <a
-            href="/dashboard"
+          <Link
+            to="/dashboard"
             className={`nav-link-custom ${isDashboardActive ? "active" : ""}`}
           >
             <i className="bi bi-grid-1x2-fill"></i>
             <span>Dashboard</span>
-          </a>
+          </Link>
 
           {/* Watches Submenu */}
           <div className="nav-item-dropdown">
@@ -120,18 +122,18 @@ export default function AdminSidebar() {
             </a>
             {watchesOpen && (
               <div className="sidebar-submenu show">
-                <a
-                  href="/showproduct"
+                <Link
+                  to="/showproduct"
                   className={`submenu-link ${path === "/showproduct" ? "active" : ""}`}
                 >
                   <i className="bi bi-eye"></i> <span>All Products</span>
-                </a>
-                <a
-                  href="/addproduct"
+                </Link>
+                <Link
+                  to="/addproduct"
                   className={`submenu-link ${path === "/addproduct" ? "active" : ""}`}
                 >
                   <i className="bi bi-plus-circle"></i> <span>Add Product</span>
-                </a>
+                </Link>
               </div>
             )}
           </div>
@@ -151,64 +153,64 @@ export default function AdminSidebar() {
             </a>
             {categoryOpen && (
               <div className="sidebar-submenu show">
-                <a
-                  href="/showcategory"
+                <Link
+                  to="/showcategory"
                   className={`submenu-link ${path === "/showcategory" ? "active" : ""}`}
                 >
                   <i className="bi bi-eye"></i> <span>All Categories</span>
-                </a>
-                <a
-                  href="/addcategory"
+                </Link>
+                <Link
+                  to="/addcategory"
                   className={`submenu-link ${path === "/addcategory" ? "active" : ""}`}
                 >
                   <i className="bi bi-plus-circle"></i> <span>Add Category</span>
-                </a>
+                </Link>
               </div>
             )}
           </div>
 
           {/* Orders */}
-          <a
-            href="/showorder"
+          <Link
+            to="/showorder"
             className={`nav-link-custom ${isOrdersActive ? "active" : ""}`}
           >
             <i className="bi bi-cart-check"></i>
             <span>Orders</span>
-          </a>
+          </Link>
 
           {/* USERS CATEGORY */}
           <div className="sidebar-category-title text-start mt-3">USERS</div>
 
           {/* Admin Profile */}
-          <a
-            href="/adminprofile"
+          <Link
+            to="/adminprofile"
             className={`nav-link-custom ${isProfileActive ? "active" : ""}`}
           >
             <i className="bi bi-person-badge"></i>
             <span>Profile</span>
-          </a>
+          </Link>
 
           {/* Customers */}
-          <a
-            href="/showuser"
+          <Link
+            to="/showuser"
             className={`nav-link-custom ${isCustomersActive ? "active" : ""}`}
           >
             <i className="bi bi-people"></i>
             <span>Customers</span>
-          </a>
+          </Link>
 
           {/* STOREFRONT & SYSTEM */}
           <div className="sidebar-category-title text-start mt-3">SYSTEM</div>
 
-          <a href="/home" rel="noopener noreferrer" className="nav-link-custom">
+          <Link to="/home" className="nav-link-custom">
             <i className="bi bi-shop text-blue"></i>
             <span>View Storefront</span>
-          </a>
+          </Link>
 
-          <a href="/login" className="nav-link-custom logout-link text-danger">
+          <Link to="/login" className="nav-link-custom logout-link text-danger">
             <i className="bi bi-box-arrow-right text-danger"></i>
             <span>Logout</span>
-          </a>
+          </Link>
         </nav>
       </aside>
     </>

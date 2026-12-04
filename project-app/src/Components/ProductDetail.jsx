@@ -1,6 +1,6 @@
 import axios from 'axios';
 import React, { useEffect, useState } from 'react';
-import { useParams, useNavigate } from 'react-router-dom';
+import { Link, useParams, useNavigate } from 'react-router-dom';
 import Footer from './Footer';
 import Header from './Header';
 import './User.css';
@@ -32,7 +32,7 @@ export default function ProductDetail() {
 
         if (!userId) {
             alert("Please log in to add items to your cart.");
-            window.location.href = '/login';
+            navigate('/login');
             return;
         }
 
@@ -317,12 +317,12 @@ export default function ProductDetail() {
                                     </button>
 
                                     {/* Buy Now Button */}
-                                    <a
-                                        href="/cart"
+                                    <Link
+                                        to="/cart"
                                         className="btn btn-luxury-outline py-2.5 px-4 font-nav text-uppercase tracking-wider fw-bold rounded-3 shadow-2xs d-inline-flex align-items-center justify-content-center text-decoration-none"
                                     >
                                         <i className="bi bi-lightning-charge me-2"></i> Buy Now
-                                    </a>
+                                    </Link>
                                 </div>
                             </div>
 

@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import "./login.css";
-import { useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import axios from "axios";
 
 const Login = () => {
@@ -57,7 +57,7 @@ const Login = () => {
     }
 
     if(user.email==="admin@gmail.com" && user.password==="admin123"){
-      window.location.href='/admin';
+      navigate('/admin');
       return;
     }
 
@@ -235,12 +235,12 @@ const Login = () => {
           <div className="login-switch-text">
             Don't have an account?{" "}
 
-            <a
-              href="/register"
+            <Link
+              to="/register"
               className="login-register-link"
             >
               Register Now
-            </a>
+            </Link>
           </div>
 
           {/* Social Links */}

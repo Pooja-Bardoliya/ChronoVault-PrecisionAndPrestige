@@ -3,8 +3,10 @@ import AdminSidebar from './AdminSidebar';
 import AdminNavbar from './AdminNavbar';
 import AdminFooter from './AdminFooter';
 import axios from 'axios';
+import { Link, useNavigate } from 'react-router-dom';
 
 export default function AddProduct() {
+    const navigate = useNavigate();
     const [category, setCategory] = useState([]);
 
     const getCat = async () => {
@@ -150,7 +152,7 @@ export default function AddProduct() {
                 strap_color: '',
                 case_size: ''
             });
-            window.location.href = "/showproduct";
+            navigate("/showproduct");
         } catch (error) {
             alert("Something went wrong while adding product: " + error.message);
         }
@@ -528,9 +530,9 @@ export default function AddProduct() {
                             <h2 className="ap-title">Add Product</h2>
                             <p className="ap-subtitle">Add luxury timepiece models, specifications, and catalog gallery</p>
                         </div>
-                        <a href="/showproduct" className="ap-btn-back">
+                        <Link to="/showproduct" className="ap-btn-back">
                             <i className="bi bi-arrow-left"></i> BACK TO PRODUCTS
-                        </a>
+                        </Link>
                     </div>
 
                     {/* Main Form Card */}

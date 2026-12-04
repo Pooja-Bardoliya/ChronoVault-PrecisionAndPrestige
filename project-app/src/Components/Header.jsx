@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from "react";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 import "./User.css";
 
 export default function Header() {
@@ -6,7 +7,9 @@ export default function Header() {
   const [showDropdown, setShowDropdown] = useState(false);
   const [cartCount, setCartCount] = useState(0);
 
-  const currentPath = window.location.pathname.toLowerCase();
+  const location = useLocation();
+  const navigate = useNavigate();
+  const currentPath = location.pathname.toLowerCase();
   const isHome = currentPath === "/" || currentPath === "/home";
   const isCategory = currentPath === "/category";
   const isShop = currentPath === "/shop";
@@ -92,9 +95,17 @@ export default function Header() {
   const handleLogout = () => {
     localStorage.removeItem("user");
     setUser(null);
+    setCartCount(0);
+    setShowDropdown(false);
 
     // Go to home page
-    window.location.href = "/";
+    navigate("/");
+  };
+
+  const handleSearch = (e) => {
+    e.preventDefault();
+    const query = e.target.search.value.trim();
+    navigate(query ? `/shop?search=${encodeURIComponent(query)}` : "/shop");
   };
 
   return (
@@ -107,16 +118,16 @@ export default function Header() {
 
             {/* Brand Logo */}
             <div className="col-md-4 col-6">
-              <a href="/" className="brand-logo text-decoration-none">
+              <Link to="/" className="brand-logo text-decoration-none">
                 <span className="brand-text">
                   CHR<img src="/img/blue_watch.svg" className="watch-o-letter" alt="O" />NO<span className="brand-blue">VAULT</span>
                 </span>
-              </a>
+              </Link>
             </div>
 
             {/* Search Bar */}
             <div className="col-md-5 d-none d-md-block">
-              <form action="/shop" method="GET">
+              <form onSubmit={handleSearch}>
                 <div className="input-group search-input-group">
                   <input
                     type="text"
@@ -135,9 +146,9 @@ export default function Header() {
             <div className="col-md-3 col-6 text-end">
               <div className="d-inline-flex align-items-center gap-3">
                 {!user ? (
-                  <a href="/login" className="text-dark fw-bold text-decoration-none small">
+                  <Link to="/login" className="text-dark fw-bold text-decoration-none small">
                     <i className="bi bi-person me-1 fs-5"></i> Login
-                  </a>
+                  </Link>
                 ) : (
                   <div className="dropdown position-relative">
                     <button
@@ -155,14 +166,14 @@ export default function Header() {
                       aria-labelledby="userMenu"
                     >
                       <li>
-                        <a className="dropdown-item py-2" href="/my_orders">
+                        <Link className="dropdown-item py-2" to="/my_orders" onClick={() => setShowDropdown(false)}>
                           <i className="bi bi-box-seam me-2"></i> My Orders
-                        </a>
+                        </Link>
                       </li>
                       <li>
-                        <a className="dropdown-item py-2" href="/profile">
+                        <Link className="dropdown-item py-2" to="/profile" onClick={() => setShowDropdown(false)}>
                           <i className="bi bi-person-badge me-2"></i> Profile
-                        </a>
+                        </Link>
                       </li>
                       <li>
                         <hr className="dropdown-divider my-1" />
@@ -179,10 +190,10 @@ export default function Header() {
                   </div>
                 )}
 
-                <a href="/cart" className="text-dark fs-5 position-relative ms-2" title="Cart">
+                <Link to="/cart" className="text-dark fs-5 position-relative ms-2" title="Cart">
                   <i className="bi bi-bag"></i>
                   <span className="nav-icon-badge">{cartCount}</span>
-                </a>
+                </Link>
               </div>
             </div>
 
@@ -208,22 +219,22 @@ export default function Header() {
           <div className="collapse navbar-collapse justify-content-center" id="miniNavbar">
             <ul className="navbar-nav navbar-nav-luxury">
               <li className="nav-item">
-                <a className={`nav-link ${isHome ? "active" : ""}`} href="/">Home</a>
+                <Link className={`nav-link ${isHome ? "active" : ""}`} to="/">Home</Link>
               </li>
               <li className="nav-item">
-                <a className={`nav-link ${isCategory ? "active" : ""}`} href="/category">Category</a>
+                <Link className={`nav-link ${isCategory ? "active" : ""}`} to="/category">Category</Link>
               </li>
               <li className="nav-item">
-                <a className={`nav-link ${isShop ? "active" : ""}`} href="/shop">Shop</a>
+                <Link className={`nav-link ${isShop ? "active" : ""}`} to="/shop">Shop</Link>
               </li>
               <li className="nav-item">
-                <a className={`nav-link ${isAbout ? "active" : ""}`} href="/about">About</a>
+                <Link className={`nav-link ${isAbout ? "active" : ""}`} to="/about">About</Link>
               </li>
               <li className="nav-item">
-                <a className={`nav-link ${isContact ? "active" : ""}`} href="/contact">Contact</a>
+                <Link className={`nav-link ${isContact ? "active" : ""}`} to="/contact">Contact</Link>
               </li>
               <li className="nav-item">
-                <a className={`nav-link ${isCart ? "active" : ""}`} href="/cart">Cart ({cartCount})</a>
+                <Link className={`nav-link ${isCart ? "active" : ""}`} to="/cart">Cart ({cartCount})</Link>
               </li>
             </ul>
           </div>

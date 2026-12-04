@@ -3,9 +3,10 @@ import AdminSidebar from './AdminSidebar';
 import AdminNavbar from './AdminNavbar';
 import AdminFooter from './AdminFooter';
 import axios from 'axios';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 
 export default function AddCategory() {
+    const navigate = useNavigate();
     const [category, setCategory] = useState({
         category_name: '',
         category_pic: ''
@@ -34,7 +35,7 @@ export default function AddCategory() {
         try {
             await axios.post("http://localhost:5000/api/category", category);
             alert('Category inserted successfully!');
-            window.location.href = '/showcategory';
+            navigate('/showcategory');
         } catch (error) {
             alert('Something went wrong while adding category.');
         }

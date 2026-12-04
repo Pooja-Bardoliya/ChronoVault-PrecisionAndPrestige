@@ -248,13 +248,13 @@ export default function ShowProduct() {
                                                             >
                                                                 <i className="bi bi-eye"></i>
                                                             </button>
-                                                            <a
-                                                                href={`/editproduct/${p._id}`}
+                                                            <Link
+                                                                to={`/editproduct/${p._id}`}
                                                                 className="sp-action-btn sp-btn-edit"
                                                                 title="Edit Product"
                                                             >
                                                                 <i className="bi bi-pencil-square"></i>
-                                                            </a>
+                                                            </Link>
                                                             <button
                                                                 className="sp-action-btn sp-btn-del"
                                                                 title="Delete Product"

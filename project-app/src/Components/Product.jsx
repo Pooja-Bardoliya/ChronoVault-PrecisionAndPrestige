@@ -1,6 +1,6 @@
 import axios from 'axios';
 import React, { useEffect, useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import Footer from './Footer';
 import Header from './Header';
 import { toast } from 'react-toastify';
@@ -9,6 +9,7 @@ export default function Product() {
     const [product, setProduct] = useState([]);
     const [sortBy, setSortBy] = useState('best_selling');
     const navigate = useNavigate();
+    const [searchParams] = useSearchParams();
 
     const getProduct = async () => {
         try {
@@ -42,7 +43,7 @@ export default function Product() {
 
         if (!userId) {
             alert("Please log in to add items to your cart.");
-            window.location.href = '/login';
+            navigate('/login');
             return;
         }
 
@@ -68,8 +69,7 @@ export default function Product() {
         }
     };
 
-    const queryParams = typeof window !== 'undefined' ? new URLSearchParams(window.location.search) : null;
-    const selectedCat = queryParams ? queryParams.get('category') : null;
+    const selectedCat = searchParams.get('category');
 
     const filteredProducts = selectedCat
         ? product.filter((p) => {
@@ -146,7 +146,7 @@ export default function Product() {
                             <i className="bi bi-box-seam display-4 text-muted mb-3 d-block"></i>
                             <h4 className="font-heading fw-bold text-navy mb-2">No Timepieces Found</h4>
                             <p className="text-muted small mb-4">We couldn't find any products matching your current selection.</p>
-                            <a href="/shop" className="btn btn-luxury-dark px-4 py-2 fw-bold">View All Products</a>
+                            <Link to="/shop" className="btn btn-luxury-dark px-4 py-2 fw-bold">View All Products</Link>
                         </div>
                     ) : (
                         <div className="row g-4">
@@ -162,21 +162,21 @@ export default function Product() {
                                         <div className="product-card">
                                             <div className="img-wrapper">
                                                 <span className="badge-discount">-{discountVal}% OFF</span>
-                                                <a href={`/productdetail/${p._id}`} className="d-flex align-items-center justify-content-center w-100 h-100">
+                                                <Link to={`/productdetail/${p._id}`} className="d-flex align-items-center justify-content-center w-100 h-100">
                                                     <img
                                                         src={p.product_pic || p.pic || 'https://via.placeholder.com/250x220?text=Product'}
                                                         alt={p.product_name || p.name}
                                                         className="img-fluid"
                                                     />
-                                                </a>
+                                                </Link>
                                             </div>
 
                                             <div className="card-body text-start">
                                                 <div className="product-brand">{p.brand || 'CHRONOVAULT'}</div>
                                                 <h3 className="product-name">
-                                                    <a href={`/productdetail/${p._id}`} className="text-dark text-decoration-none">
+                                                    <Link to={`/productdetail/${p._id}`} className="text-dark text-decoration-none">
                                                         {p.product_name || p.name}
-                                                    </a>
+                                                    </Link>
                                                 </h3>
 
                                                 <div className="product-price-wrapper">

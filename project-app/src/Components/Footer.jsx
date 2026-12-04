@@ -1,4 +1,5 @@
 import React from 'react';
+import { Link } from 'react-router-dom';
 import './User.css';
 
 export default function Footer() {
@@ -10,11 +11,11 @@ export default function Footer() {
 
                     {/* Brand Overview */}
                     <div className="col-lg-4 col-md-6">
-                        <a href="/" className="brand-logo text-decoration-none d-inline-block mb-3">
+                        <Link to="/" className="brand-logo text-decoration-none d-inline-block mb-3">
                             <span className="brand-text">
                                 CHR<img src="/img/blue_watch.svg" className="watch-o-letter" alt="O" />NO<span className="brand-blue">VAULT</span>
                             </span>
-                        </a>
+                        </Link>
                         <p className="text-muted small pe-lg-4">
                             Curators of fine luxury timepieces, mechanical watchmaking, and precision chronographs. Engineered for timeless distinction and crafted to perfection.
                         </p>
@@ -30,11 +31,11 @@ export default function Footer() {
                     <div className="col-lg-2 col-md-6">
                         <h6 className="footer-heading">Collections</h6>
                         <ul className="footer-links">
-                            <li><a href="/shop">Men's Watches</a></li>
-                            <li><a href="/shop">Women's Collection</a></li>
-                            <li><a href="/shop">Smart Watches</a></li>
-                            <li><a href="/shop">Luxury Automatics</a></li>
-                            <li><a href="/category">Shop by Category</a></li>
+                            <li><Link to="/shop">Men's Watches</Link></li>
+                            <li><Link to="/shop">Women's Collection</Link></li>
+                            <li><Link to="/shop">Smart Watches</Link></li>
+                            <li><Link to="/shop">Luxury Automatics</Link></li>
+                            <li><Link to="/category">Shop by Category</Link></li>
                         </ul>
                     </div>
 
@@ -42,11 +43,11 @@ export default function Footer() {
                     <div className="col-lg-3 col-md-6">
                         <h6 className="footer-heading">Client Services</h6>
                         <ul className="footer-links">
-                            <li><a href="/my_orders">Order Tracking & History</a></li>
-                            <li><a href="/my_orders">My Account</a></li>
-                            <li><a href="/contact">Store & Boutique Locator</a></li>
-                            <li><a href="/about">Heritage & Authenticity</a></li>
-                            <li><a href="/contact">Warranty & Care Guide</a></li>
+                            <li><Link to="/my_orders">Order Tracking & History</Link></li>
+                            <li><Link to="/my_orders">My Account</Link></li>
+                            <li><Link to="/contact">Store & Boutique Locator</Link></li>
+                            <li><Link to="/about">Heritage & Authenticity</Link></li>
+                            <li><Link to="/contact">Warranty & Care Guide</Link></li>
                         </ul>
                     </div>
 

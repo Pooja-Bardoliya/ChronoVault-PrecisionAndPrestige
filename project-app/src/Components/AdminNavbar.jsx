@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from "react";
+import { Link } from "react-router-dom";
 import "./Admin.css";
 
 export default function AdminNavbar({ title = "DASHBOARD" }) {
@@ -68,27 +69,26 @@ export default function AdminNavbar({ title = "DASHBOARD" }) {
                 </small>
               </li>
               <li>
-                <a className="dropdown-item py-2 small font-nav" href="/adminprofile">
+                <Link className="dropdown-item py-2 small font-nav" to="/adminprofile" onClick={() => setShowDropdown(false)}>
                   <i className="bi bi-person-badge me-2 text-secondary"></i> My Profile
-                </a>
+                </Link>
               </li>
               <li>
-                <a
+                <Link
                   className="dropdown-item py-2 small font-nav"
-                  href="/home"
-                  target="_blank"
-                  rel="noopener noreferrer"
+                  to="/home"
+                  onClick={() => setShowDropdown(false)}
                 >
                   <i className="bi bi-shop me-2 text-primary"></i> View Storefront
-                </a>
+                </Link>
               </li>
               <li>
                 <hr className="dropdown-divider my-1" />
               </li>
               <li>
-                <a className="dropdown-item py-2 small text-danger font-nav" href="/login">
+                <Link className="dropdown-item py-2 small text-danger font-nav" to="/login" onClick={() => setShowDropdown(false)}>
                   <i className="bi bi-power me-2"></i> Logout
-                </a>
+                </Link>
               </li>
             </ul>
           )}

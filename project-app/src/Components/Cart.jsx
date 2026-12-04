@@ -1,6 +1,6 @@
 /* eslint-disable react-hooks/exhaustive-deps */
 import React, { useState, useEffect } from "react";
-import { useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import Header from "./Header";
 import Footer from "./Footer";
 import "./User.css";
@@ -136,9 +136,9 @@ export default function Cart() {
             <p className="text-muted font-nav mx-auto mb-4" style={{ maxWidth: '500px' }}>
               We couldn't find any timepieces in your shopping bag.<br />Explore our luxury collection and find your perfect watch.
             </p>
-            <a href="/shop" className="btn btn-navy px-4 py-2 font-nav text-uppercase tracking-wider fw-bold small shadow-sm text-decoration-none d-inline-block text-white">
+            <Link to="/shop" className="btn btn-navy px-4 py-2 font-nav text-uppercase tracking-wider fw-bold small shadow-sm text-decoration-none d-inline-block text-white">
               <i className="bi bi-shop me-2"></i> Explore Timepieces
-            </a>
+            </Link>
           </div>
         </div>
       ) : (
@@ -181,7 +181,7 @@ export default function Cart() {
                           <tr key={item._id}>
                             <td className="py-3 ps-4 text-start">
                               <div className="d-flex align-items-center gap-3 text-start">
-                                <a href="/shop" className="flex-shrink-0">
+                                <Link to="/shop" className="flex-shrink-0">
                                   <img
                                     src={itemPic}
                                     alt={itemName}
@@ -189,14 +189,14 @@ export default function Cart() {
                                     className="rounded-3 border p-1"
                                     onError={(e) => { e.target.onerror = null; e.target.src = '/img/p1.png'; }}
                                   />
-                                </a>
+                                </Link>
                                 <div className="text-start">
                                   <span className="text-uppercase font-nav tracking-wider small d-block mb-1 text-start" style={{ fontSize: '0.78rem', letterSpacing: '0.05em', color: '#8899a6' }}>
                                     {brandName}
                                   </span>
-                                  <a href="/shop" className="font-nav fw-bold text-navy text-decoration-none fs-6 d-block text-start" style={{ lineHeight: '1.35' }}>
+                                  <Link to="/shop" className="font-nav fw-bold text-navy text-decoration-none fs-6 d-block text-start" style={{ lineHeight: '1.35' }}>
                                     {itemName}
-                                  </a>
+                                  </Link>
                                 </div>
                               </div>
                             </td>
@@ -247,9 +247,9 @@ export default function Cart() {
 
                 {/* Action Buttons Bar */}
                 <div className="d-flex justify-content-between align-items-center mt-3 text-start">
-                  <a href="/shop" className="btn btn-luxury-outline btn-sm px-3 py-2 font-nav text-uppercase fw-semibold tracking-wider text-decoration-none rounded-3">
+                  <Link to="/shop" className="btn btn-luxury-outline btn-sm px-3 py-2 font-nav text-uppercase fw-semibold tracking-wider text-decoration-none rounded-3">
                     <i className="bi bi-arrow-left me-1"></i> Continue Shopping
-                  </a>
+                  </Link>
                 </div>
               </div>
 

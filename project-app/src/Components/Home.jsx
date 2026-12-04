@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import Footer from './Footer';
 import Header from './Header';
 import axios from 'axios';
@@ -53,7 +53,7 @@ export default function Home() {
 
         if (!userId) {
             alert("Please log in to add items to your cart.");
-            window.location.href = '/login';
+            navigate('/login');
             return;
         }
 
@@ -98,12 +98,12 @@ export default function Home() {
                                 Precision crafted for those who value every second. Discover the harmony of navy sophistication and light blue radiance.
                             </p>
                             <div className="d-flex flex-wrap gap-3 justify-content-start">
-                                <a href="/shop" className="btn btn-luxury-dark">
+                                <Link to="/shop" className="btn btn-luxury-dark">
                                     SHOP NOW <i className="bi bi-arrow-right ms-2"></i>
-                                </a>
-                                <a href="/about" className="btn btn-luxury-outline">
+                                </Link>
+                                <Link to="/about" className="btn btn-luxury-outline">
                                     ABOUT US
-                                </a>
+                                </Link>
                             </div>
                         </div>
                         <div className="col-lg-6 text-center">
@@ -140,15 +140,15 @@ export default function Home() {
                             <span className="text-uppercase text-muted small fw-bold tracking-wider">Browse Collections</span>
                             <h2 className="mb-0 fs-3 font-heading fw-bold text-navy">Watch Categories</h2>
                         </div>
-                        <a href="/category" className="text-navy fw-bold text-uppercase small text-decoration-underline">
+                        <Link to="/category" className="text-navy fw-bold text-uppercase small text-decoration-underline">
                             View All <i className="bi bi-arrow-right ms-1"></i>
-                        </a>
+                        </Link>
                     </div>
 
                     <div className="row g-4">
                         {category.slice(0, 4).map((c, key) => (
                             <div className="col-lg-3 col-md-6 col-6" key={c._id || key}>
-                                <a href={`/shop?category=${encodeURIComponent(c._id || c.category_name)}`} className="text-decoration-none">
+                                <Link to={`/shop?category=${encodeURIComponent(c._id || c.category_name)}`} className="text-decoration-none">
                                     <div className="card border-0 rounded-3 shadow-sm overflow-hidden h-100 category-hover-card bg-white p-3 text-center">
                                         <div
                                             style={{ height: '140px', overflow: 'hidden' }}
@@ -165,7 +165,7 @@ export default function Home() {
                                             {c.category_name}
                                         </div>
                                     </div>
-                                </a>
+                                </Link>
                             </div>
                         ))}
                     </div>
@@ -193,21 +193,21 @@ export default function Home() {
                                     <div className="product-card">
                                         <div className="img-wrapper">
                                             <span className="badge-discount">-{discountVal}% OFF</span>
-                                            <a href={`/productdetail/${p._id}`} className="d-flex align-items-center justify-content-center w-100 h-100">
+                                            <Link to={`/productdetail/${p._id}`} className="d-flex align-items-center justify-content-center w-100 h-100">
                                                 <img
                                                     src={p.product_pic || p.pic || 'https://via.placeholder.com/250x220?text=Product'}
                                                     alt={p.product_name || p.name}
                                                     className="img-fluid"
                                                 />
-                                            </a>
+                                            </Link>
                                         </div>
 
                                         <div className="card-body text-start">
                                             <div className="product-brand">{p.brand || (key === 0 || key === 1 ? 'CASIO' : key === 2 ? 'FOSSIL' : 'TITAN')}</div>
                                             <h3 className="product-name">
-                                                <a href={`/productdetail/${p._id}`} className="text-dark text-decoration-none">
+                                                <Link to={`/productdetail/${p._id}`} className="text-dark text-decoration-none">
                                                     {p.product_name || p.name}
-                                                </a>
+                                                </Link>
                                             </h3>
 
                                             <div className="product-price-wrapper">
@@ -232,7 +232,7 @@ export default function Home() {
                     </div>
 
                     <div className="text-center mt-5">
-                        <a href="/shop" className="btn btn-luxury-dark px-5">View All Products</a>
+                        <Link to="/shop" className="btn btn-luxury-dark px-5">View All Products</Link>
                     </div>
                 </div>
             </section>
@@ -279,12 +279,12 @@ export default function Home() {
                                 </div>
 
                                 <div className="d-flex flex-wrap gap-3 pt-2">
-                                    <a href="/about" className="btn btn-luxury-dark px-4 py-3 fw-bold">
+                                    <Link to="/about" className="btn btn-luxury-dark px-4 py-3 fw-bold">
                                         Discover Our Heritage <i className="bi bi-arrow-right ms-2"></i>
-                                    </a>
-                                    <a href="/contact" className="btn btn-luxury-outline px-4 py-3 fw-bold">
+                                    </Link>
+                                    <Link to="/contact" className="btn btn-luxury-outline px-4 py-3 fw-bold">
                                         Visit Boutique
-                                    </a>
+                                    </Link>
                                 </div>
                             </div>
                         </div>

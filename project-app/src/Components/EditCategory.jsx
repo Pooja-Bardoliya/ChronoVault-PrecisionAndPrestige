@@ -3,10 +3,11 @@ import AdminSidebar from './AdminSidebar';
 import AdminNavbar from './AdminNavbar';
 import AdminFooter from './AdminFooter';
 import axios from 'axios';
-import { useParams, Link } from 'react-router-dom';
+import { useParams, Link, useNavigate } from 'react-router-dom';
 
 export default function EditCategory() {
     const { id } = useParams();
+    const navigate = useNavigate();
     const [category, setCategory] = useState({
         category_name: '',
         category_pic: ''
@@ -49,7 +50,7 @@ export default function EditCategory() {
         try {
             await axios.put(`http://localhost:5000/api/category/${id}`, category);
             alert('Category updated successfully!');
-            window.location.href = '/showcategory';
+            navigate('/showcategory');
         } catch (error) {
             alert('Something went wrong while updating category.');
         }

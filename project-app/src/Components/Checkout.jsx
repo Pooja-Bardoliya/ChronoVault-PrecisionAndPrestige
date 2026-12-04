@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import Header from "./Header";
 import Footer from "./Footer";
 import "./User.css";
@@ -175,9 +175,9 @@ export default function Checkout() {
             <p className="text-muted font-nav mx-auto mb-4" style={{ maxWidth: '500px' }}>
               Add some luxury timepieces to your cart before checking out.
             </p>
-            <a href="/shop" className="btn btn-navy px-4 py-2 font-nav text-uppercase tracking-wider fw-bold small shadow-sm text-decoration-none d-inline-block text-white">
+            <Link to="/shop" className="btn btn-navy px-4 py-2 font-nav text-uppercase tracking-wider fw-bold small shadow-sm text-decoration-none d-inline-block text-white">
               <i className="bi bi-shop me-2"></i> Explore Timepieces
-            </a>
+            </Link>
           </div>
         </div>
       ) : (

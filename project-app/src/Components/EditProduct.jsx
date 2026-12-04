@@ -3,10 +3,11 @@ import AdminSidebar from './AdminSidebar';
 import AdminNavbar from './AdminNavbar';
 import AdminFooter from './AdminFooter';
 import axios from 'axios';
-import { useParams } from 'react-router-dom';
+import { Link, useNavigate, useParams } from 'react-router-dom';
 
 export default function EditProduct() {
     const { id } = useParams();
+    const navigate = useNavigate();
     const [category, setCategory] = useState([]);
     const [product, setProduct] = useState({
         product_name: '',
@@ -144,7 +145,7 @@ export default function EditProduct() {
 
             alert("Product Updated Successfully!");
 
-            window.location.href = "/showproduct";
+            navigate("/showproduct");
         } catch (error) {
             alert("Something went wrong while editing product: " + error.message);
         }
@@ -522,9 +523,9 @@ export default function EditProduct() {
                             <h2 className="ap-title">Edit Product</h2>
                             <p className="ap-subtitle">Update luxury timepiece models, specifications, and catalog gallery</p>
                         </div>
-                        <a href="/showproduct" className="ap-btn-back">
+                        <Link to="/showproduct" className="ap-btn-back">
                             <i className="bi bi-arrow-left"></i> BACK TO PRODUCTS
-                        </a>
+                        </Link>
                     </div>
 
                     {/* Main Form Card */}

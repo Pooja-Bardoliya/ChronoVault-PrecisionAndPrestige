@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import { Link } from 'react-router-dom';
 import Footer from './Footer';
 import axios from 'axios';
 import Header from './Header';
@@ -58,7 +59,7 @@ export default function Category() {
                         <div className="row g-4">
                             {category.map((c, key) => (
                                 <div className="col-lg-3 col-md-4 col-sm-6" key={c._id || key}>
-                                    <a href={`/shop?category=${encodeURIComponent(c._id || c.category_name)}`} className="text-decoration-none">
+                                    <Link to={`/shop?category=${encodeURIComponent(c._id || c.category_name)}`} className="text-decoration-none">
                                         <div className="card border-0 rounded-4 shadow-sm overflow-hidden h-100 cat-card-item bg-white">
                                             <div
                                                 style={{ height: '220px', overflow: 'hidden', background: '#ffffff' }}
@@ -80,7 +81,7 @@ export default function Category() {
                                                 </span>
                                             </div>
                                         </div>
-                                    </a>
+                                    </Link>
                                 </div>
                             ))}
                         </div>

@@ -1,8 +1,10 @@
 import React, { useState } from "react";
+import { Link, useNavigate } from "react-router-dom";
 import "./register.css";
 import axios from "axios";
 
 export default function Register() {
+  const navigate = useNavigate();
 
   const [user, setUser] = useState({
     username: "",
@@ -64,7 +66,7 @@ export default function Register() {
     try {
       await axios.post("http://localhost:5000/api/user", user);
       alert('Register Successfully!!!');
-      window.location.href = "/login";
+      navigate("/login");
     } catch (error) {
       alert('Something went wrong.');
     }
@@ -194,9 +196,9 @@ export default function Register() {
           {/* Login Switch */}
           <div className="register-switch-text">
             Already a member?{" "}
-            <a href="/login" className="register-login-link">
+            <Link to="/login" className="register-login-link">
               Login Now
-            </a>
+            </Link>
           </div>
 
           {/* Social Links */}
